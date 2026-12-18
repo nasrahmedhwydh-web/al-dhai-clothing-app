@@ -1,5 +1,5 @@
 "use strict";
-/* محلات اللذعي وإخوانه — متجر + إدارة متصل بـ Supabase */
+/* محلات الفقيه وإخوانه — متجر + إدارة متصل بـ Supabase */
 const CFG = window.APP_CONFIG || {};
 const SUPABASE_URL = (CFG.SUPABASE_URL || "").replace(/\/$/, "");
 const SUPABASE_KEY = CFG.SUPABASE_PUBLISHABLE_KEY || "";
