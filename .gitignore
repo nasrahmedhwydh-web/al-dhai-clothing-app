@@ -1,0 +1,17 @@
+android-toolchain/
+*.keystore
+*.jks
+.env
+.env.*
+local.properties
+build/
+.gradle/
+*.apk
+*.aab
+
+supabase-schema.sql
+app/assets/config.js
+.release-keystore-password
+dist/
+REVIEWS.md
+!.env.example

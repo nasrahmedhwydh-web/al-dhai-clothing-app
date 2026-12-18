@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محلات اللذعي وإخوانه للملابس</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M6 8h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4" fill="none"/></svg>
+    </div>
+    <div>
+      <h1 id="shopName">اللذعي وإخوانه</h1>
+      <p id="shopLocation">سوق العنان، محافظة الجوف</p>
+    </div>
+  </div>
+  <button class="icon-btn" id="refreshBtn" title="تحديث" aria-label="تحديث">
+    <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5" fill="none"/></svg>
+  </button>
+</header>
+
+<main id="app">
+  <!-- المتجر -->
+  <section id="view-store" class="view active">
+    <div class="hero">
+      <div>
+        <span class="hero-badge">جميع أنواع الملابس</span>
+        <h2>أهلاً بكم في محلات<br>اللذعي وإخوانه</h2>
+        <p>رجالي · نسائي · أطفال · أحذية · إكسسوارات</p>
+        <p class="hero-note">الدفع عند الاستلام من المحل أو عند التوصيل</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><path d="M38 48h44l4 42H34l4-42Z"/><path d="M48 54V40a12 12 0 0 1 24 0v14" fill="none"/></svg>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="ابحث عن منتج…">
+      </label>
+    </div>
+    <nav id="categoryTabs" class="tabs" aria-label="الأقسام"></nav>
+    <div id="storeStatus" class="status"></div>
+    <div id="productGrid" class="grid"></div>
+  </section>
+
+  <!-- صفحة منتج -->
+  <section id="view-product" class="view">
+    <button class="back-btn" data-back>‹ رجوع</button>
+    <div id="productDetail"></div>
+  </section>
+
+  <!-- السلة وإتمام الطلب -->
+  <section id="view-cart" class="view">
+    <h2 class="section-title">سلة الشراء</h2>
+    <div id="cartItems"></div>
+    <div id="checkoutBox"></div>
+  </section>
+
+  <!-- نجاح الطلب -->
+  <section id="view-success" class="view">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2>تم استلام طلبك</h2>
+      <p>رقم الطلب</p>
+      <div class="order-number" id="successOrderNumber">—</div>
+      <p id="successTotal"></p>
+      <p class="muted">الدفع عند الاستلام. سيتواصل معك المحل لتأكيد الطلب.</p>
+      <button class="btn primary" id="successHomeBtn">متابعة التسوق</button>
+    </div>
+  </section>
+
+  <!-- تسجيل دخول الإدارة -->
+  <section id="view-login" class="view">
+    <div class="card narrow">
+      <h2 class="section-title">إدارة المحل</h2>
+      <p class="muted">هذه المنطقة لصاحب المحل فقط. سجّل الدخول بحساب المدير.</p>
+      <div class="row wrap">
+        <button class="btn ghost small" id="showLoginBtn" type="button">تسجيل الدخول</button>
+        <button class="btn ghost small" id="showRegisterBtn" type="button">تسجيل حساب مدير جديد</button>
+      </div>
+      <form id="loginForm">
+        <label>البريد الإلكتروني<input id="loginEmail" type="email" required autocomplete="username" dir="ltr"></label>
+        <label>كلمة المرور<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+        <label>رمز الدعوة (للمدير الجديد فقط، اختياري)<input id="loginInviteCode" type="text" autocomplete="off" dir="ltr"></label>
+        <div id="loginError" class="error"></div>
+        <button class="btn primary block" type="submit">تسجيل الدخول</button>
+      </form>
+      <form id="registerForm" hidden>
+        <p class="muted">للمدير الجديد: أدخل بريدك وكلمة مرور تختارها ورمز الدعوة الذي أعطاك إياه صاحب المحل.</p>
+        <label>البريد الإلكتروني<input id="registerEmail" type="email" required autocomplete="username" dir="ltr"></label>
+        <label>كلمة المرور<input id="registerPassword" type="password" required minlength="6" autocomplete="new-password"></label>
+        <label>رمز الدعوة<input id="registerInviteCode" type="text" required autocomplete="off" dir="ltr"></label>
+        <div id="registerError" class="error"></div>
+        <button class="btn primary block" type="submit">تسجيل حساب مدير جديد</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- لوحة الإدارة -->
+  <section id="view-admin" class="view">
+    <div class="admin-head">
+      <h2 class="section-title">لوحة الإدارة</h2>
+      <button class="btn ghost small" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+    <div id="adminStats" class="stats"></div>
+    <nav class="tabs" id="adminTabs">
+      <button data-admin-tab="products" class="tab active">المنتجات</button>
+      <button data-admin-tab="orders" class="tab">الطلبات</button>
+      <button data-admin-tab="settings" class="tab">الإعدادات</button>
+    </nav>
+    <div id="adminStatus" class="status"></div>
+
+    <div id="admin-products" class="admin-pane active">
+      <div class="row wrap">
+        <button class="btn primary" id="addProductBtn">+ إضافة منتج</button>
+        <button class="btn danger-outline" id="deleteDemoBtn">حذف كل المنتجات التجريبية</button>
+      </div>
+      <div id="productFormBox"></div>
+      <div id="adminProductList" class="list"></div>
+    </div>
+
+    <div id="admin-orders" class="admin-pane">
+      <div id="adminOrderList" class="list"></div>
+    </div>
+
+    <div id="admin-settings" class="admin-pane">
+      <form id="settingsForm" class="card">
+        <label>اسم المحل<input id="setShopName"></label>
+        <label>موقع المحل<input id="setShopLocation"></label>
+        <label>العملة<input id="setCurrency" placeholder="ر.ي"></label>
+        <label>رسوم التوصيل<input id="setDeliveryFee" type="number" min="0" step="any"></label>
+        <button class="btn primary" type="submit">حفظ الإعدادات</button>
+      </form>
+      <form id="changePasswordForm" class="card">
+        <h3 class="section-title">تغيير كلمة المرور</h3>
+        <p class="muted">إذا دخلت بكلمة مرور مؤقتة، غيّرها هنا إلى كلمة مرور تختارها بنفسك.</p>
+        <label>كلمة المرور الجديدة<input id="newPassword" type="password" required minlength="6" autocomplete="new-password"></label>
+        <div id="changePasswordStatus" class="status"></div>
+        <button class="btn primary" type="submit">تغيير كلمة المرور</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-nav="store" class="active">
+    <svg viewBox="0 0 24 24"><path d="M4 10 5.5 4h13L20 10M4 10v10h16V10M4 10h16M9 20v-6h6v6" fill="none"/></svg>
+    <span>المتجر</span>
+  </button>
+  <button data-nav="offers">
+    <svg viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9V4Z" fill="none"/><circle cx="8" cy="8" r="1.6"/></svg>
+    <span>العروض</span>
+  </button>
+  <button data-nav="cart">
+    <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h9.9a1 1 0 0 0 1-.8L21 8H6" fill="none"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg>
+    <span>السلة</span>
+    <span class="badge" id="cartBadge" hidden>0</span>
+  </button>
+  <button data-nav="admin">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6" fill="none"/></svg>
+    <span>الإدارة</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
